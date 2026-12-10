@@ -5,7 +5,6 @@ from aiogram.exceptions import (
     TelegramUnauthorizedError,
 )
 from config.settings import BOT_TOKEN
-from handlers.users.test import rt as test
 from handlers.users.start import rt as start
 from handlers.users.help import rt as help
 from handlers.users.reply import rt as reply
@@ -14,6 +13,8 @@ from handlers.users.photo import rt as photo
 from handlers.users.voice import rt as voice
 from handlers.users.dice import rt as dice
 from handlers.users.animation import rt as animation
+from handlers.tolov import rt as tolov
+from handlers.azo import rt as azo
 
 
 
@@ -30,7 +31,9 @@ async def main():
     dp.include_router(voice)
     dp.include_router(animation)
     dp.include_router(dice)
-    dp.include_router(test)
+    dp.include_router(tolov)
+    dp.include_router(azo)
+
 
 
     await dp.start_polling(bot)
