@@ -1,26 +1,29 @@
-from aiogram import Router, types, F, filters
+from aiogram import Router, types, F
+
 rt = Router()
-hammasi = [
-   "CgACAgQAAxkBAAI3M2rgNcDAG8m0N9t_vSA0l5-2KBCOAAKDAwAC-pKkUoq150fdTkUEPQQ",
-   "AgACAgIAAxkBAAI3PGrgNkd0yN9t-5W6dKDWGxqfuHVMAAKRG2sbN9wAAUtcYSol5wTocwEAAwIAA3gAAz0E"
-]
-@rt.message()
-async def test(msg: types.Message):
-   await msg.answer_photo(hammasi[1])
-   if msg.contact:
-      c = msg.contact
-      n = "barcha malumotlar:\n"
-      n += f"{c.first_name} {c.last_name}\n"
-      n += f"{c.phone_number}"
-      await msg.answer(n)
-      # if msg.contact.user_id == msg.from_user.id:
-      #    await msg.answer("bu rostdan sizniki")
-      # else:
-      #    await msg.answer("bu boshqa insonni nomer")
-   elif msg.dice:
-      n = f"ushbu {msg.dice.emoji} ning qiymati 100%\n"
-      n += f"{msg.dice.value} bo'ladi!"
-      await msg.answer(n)
-   elif msg.animation:
-      print(msg.animation)
-   # print(msg.photo)
+
+
+@rt.message(F.text == "photo")
+async def photo_handler(msg: types.Message):
+    await msg.answer("Photo komandasi ishladi!")
+
+
+@rt.message(F.text == "gif")
+async def gif_handler(msg: types.Message):
+    await msg.answer("GIF komandasi ishladi!")
+
+
+@rt.message(F.text == "azo")
+async def azo_handler(msg: types.Message):
+    await msg.answer("Azo komandasi ishladi!")
+
+
+@rt.message(F.photo)
+async def rasm_handler(msg: types.Message):
+    rasm_id = msg.photo[-1].file_id
+    await msg.answer_photo(rasm_id)
+
+
+@rt.message(F.animation)
+async def animation_handler(msg: types.Message):
+    await msg.answer("GIF qabul qilindi!")
